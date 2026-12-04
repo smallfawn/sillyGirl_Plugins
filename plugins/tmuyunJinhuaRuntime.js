@@ -2,7 +2,7 @@
 // [name: tmuyunJinhuaRuntime]
 // [desc: 掌上武义/西施眼共用的天目云账号登录、金华学习、阅读点赞分享、抽奖滑块、资产查询、账号管理与青龙同步实现。]
 // [author: 601712460 / sillyGirl]
-// [version: v1.0.1]
+// [version: v1.0.2]
 // [status: true]
 // [admin: false]
 // [public: true]
@@ -41,12 +41,25 @@ function createRuntime(spec) {
       .min(0)
       .max(2)
       .default(0),
-    proxy: plugin.Form.string().title("固定代理").default("").visibleWhen("proxy_mode", "==", 1),
-    proxy_api: plugin.Form.string().title("代理API").default("").visibleWhen("proxy_mode", "==", 2),
+    proxy: plugin.Form.string()
+      .title("固定代理")
+      .default("")
+      .visible((form) => form.proxy_mode === 1),
+    proxy_api: plugin.Form.string()
+      .title("代理API")
+      .default("")
+      .visible((form) => form.proxy_mode === 2),
     ocr_host: plugin.Form.string().title("ddddocr服务地址").description("提供 /capcode 接口").default(""),
     sync_ql: plugin.Form.boolean().title("同步青龙").default(false),
-    qinglong_id: plugin.Form.integer().title("青龙容器编号").min(1).default(1).visibleWhen("sync_ql", "==", true),
-    env_name: plugin.Form.string().title("青龙变量名").default(spec.defaultEnvName).visibleWhen("sync_ql", "==", true),
+    qinglong_id: plugin.Form.integer()
+      .title("青龙容器编号")
+      .min(1)
+      .default(1)
+      .visible((form) => form.sync_ql === true),
+    env_name: plugin.Form.string()
+      .title("青龙变量名")
+      .default(spec.defaultEnvName)
+      .visible((form) => form.sync_ql === true),
     tip: plugin.Form.string().title("消息小尾巴").default(""),
     timeout_ms: plugin.Form.integer().title("接口超时毫秒").min(3000).max(120000).default(30000),
   });

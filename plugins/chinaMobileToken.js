@@ -2,7 +2,7 @@
 // [name: chinaMobileToken]
 // [desc: 通过 smallcat OAuth 获取中国移动 10086 微信授权 Cookie 并完成每日签到。两种模式：授权模式（自动签到 smallcat 面板内全部账号）；手动模式（在插件配置填写 OpenID 列表，留空则同样读取 smallcat 面板内全部账号）。]
 // [author: SillyGirl]
-// [version: v1.0.1]
+// [version: v1.0.2]
 // [rule: raw ^(中国移动签到|移动签到|10086签到|中国移动token|移动token|10086token)$]
 // [rule: raw ^(中国移动签到|移动签到|10086签到)\s+(\S+)$]
 // [status: true]
@@ -32,8 +32,6 @@ const WECHAT_UA =
 const MARK_URL = "https://wx.10086.cn/qwhdhub/api/mark/do/mark";
 
 const configForm = new plugin.Form({
-  // 运行模式用通用条件隐藏：字段名任意，规则由 .visibleWhen("mode","==","手动模式") 声明在 schema 里，
-  // 前端读 ui:visibleWhen 自动联动，不再依赖前端写死的 account_mode 特例。
   mode: plugin.Form.select([
     { label: "授权模式", value: "授权模式" },
     { label: "手动模式", value: "手动模式" },
@@ -62,23 +60,21 @@ const configForm = new plugin.Form({
   activity_url: plugin.Form.string().title("签到活动页").default(DEFAULT_ACTIVITY_URL).required(),
 
   // 手动模式专属：留空则读取 smallcat 面板内全部账号。
-  // 用 .visibleWhen("mode","==","手动模式") 声明：仅当模式为「手动模式」时才显示。
   manual_openids: plugin.Form.string()
     .title("手动模式 OpenID 列表（仅手动模式）")
     .description(
       "仅「手动模式」生效；每行/逗号/空格分隔一个 OpenID。留空则读取 smallcat 面板内全部账号。授权模式下忽略本项。",
     )
     .widget("textarea")
-    .visibleWhen("mode", "==", "手动模式")
+    .visible((form) => form.mode === "手动模式")
     .default(""),
   // 手动模式逃逸入口：直接提供已签权的 Cookie（含 QWHD_SESSION_TOKEN），跳过 OAuth。
-  // 同样用 .visibleWhen 声明仅在「手动模式」显示。
   manual_cookie: plugin.Form.string()
     .title("手动模式 Cookie（逃逸）")
     .description(
       "可选。手动模式下填写：直接提供已签权的 Cookie（含 QWHD_SESSION_TOKEN），跳过 OAuth。留空则按 OpenID 自动获取。",
     )
-    .visibleWhen("mode", "==", "手动模式")
+    .visible((form) => form.mode === "手动模式")
     .default(""),
 
   base_cookie: plugin.Form.string()

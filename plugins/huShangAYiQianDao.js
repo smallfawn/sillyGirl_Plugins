@@ -2,7 +2,7 @@
 // [name: huShangAYiQianDao]
 // [desc: 基于 SmallCat 微信账号完成沪上阿姨会员登录和小满活动每日签到]
 // [author: sillyGirl]
-// [version: v1.2.2]
+// [version: v1.2.3]
 // [rule: ^\s*(沪上阿姨|沪上签到|[Hh][Uu][Ss][Hh][Ee][Nn][Gg])\s*(查询|强制|dry-run|force)?\s*$]
 // [status: true]
 // [admin: false]
@@ -78,7 +78,7 @@ const pluginConfig = new plugin.Form({
     .description("仅手动填写模式生效；多个用逗号、空格或换行分隔；留空读取全部账号")
     .widget("textarea")
     .default("")
-    .visibleWhen("account_mode", "==", "manual"),
+    .visible((form) => form.account_mode === "manual"),
   account_selector: plugin.Form.string()
     .title("执行账号")
     .description("留空取首个可用账号；可填序号、openid、昵称；填“全部”执行全部可用账号")

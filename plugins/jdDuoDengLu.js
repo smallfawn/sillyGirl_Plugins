@@ -2,7 +2,7 @@
 // [name: jdDuoDengLu]
 // [desc: 迁移 BBK、NarkPro、QRabbitPro 和自动化登录队列，支持账密、短信、扫码、续期检测及青龙同步]
 // [author: qingge,specter]
-// [version: v1.6.1]
+// [version: v1.6.2]
 // [rule: ^(BBK版本|socksout|socksret|socks导入|兔子检测)$]
 // [rule: ^(帐密|账密)(登录|登陆|刷新|检测刷新|临时刷新|删除|清理|重置|停止)$]
 // [rule: ^(登录|登陆|短信登录|短信登陆|扫码|口令|密码登录|pro账密|更新账号)$]
@@ -34,17 +34,35 @@ const form = new plugin.Form({
   ])
     .title("账密服务")
     .default("qrabbit"),
-  qrabbit_url: plugin.Form.string().title("QRabbitPro 地址").default("").visibleWhen("mode", "==", "qrabbit"),
-  qrabbit_token: plugin.Form.string().title("QRabbitPro BotApiToken").default("").visibleWhen("mode", "==", "qrabbit"),
+  qrabbit_url: plugin.Form.string()
+    .title("QRabbitPro 地址")
+    .default("")
+    .visible((form) => form.mode === "qrabbit"),
+  qrabbit_token: plugin.Form.string()
+    .title("QRabbitPro BotApiToken")
+    .default("")
+    .visible((form) => form.mode === "qrabbit"),
   qrabbit_container_id: plugin.Form.integer()
     .title("QRabbitPro 容器编号")
     .min(1)
     .default(1)
-    .visibleWhen("mode", "==", "qrabbit"),
-  bbk_url: plugin.Form.string().title("BBK 地址").default("").visibleWhen("mode", "==", "bbk"),
-  bbk_socks5: plugin.Form.string().title("BBK SOCKS5").default("").visibleWhen("mode", "==", "bbk"),
-  nark_url: plugin.Form.string().title("NarkPro 地址").default("").visibleWhen("mode", "==", "nark"),
-  nark_token: plugin.Form.string().title("NarkPro Token").default("").visibleWhen("mode", "==", "nark"),
+    .visible((form) => form.mode === "qrabbit"),
+  bbk_url: plugin.Form.string()
+    .title("BBK 地址")
+    .default("")
+    .visible((form) => form.mode === "bbk"),
+  bbk_socks5: plugin.Form.string()
+    .title("BBK SOCKS5")
+    .default("")
+    .visible((form) => form.mode === "bbk"),
+  nark_url: plugin.Form.string()
+    .title("NarkPro 地址")
+    .default("")
+    .visible((form) => form.mode === "nark"),
+  nark_token: plugin.Form.string()
+    .title("NarkPro Token")
+    .default("")
+    .visible((form) => form.mode === "nark"),
   auto_url: plugin.Form.string().title("自动化登录队列地址").default(""),
   qinglong_id: plugin.Form.integer().title("青龙容器编号").min(1).default(1),
   env_name: plugin.Form.string().title("青龙变量名").default("JD_COOKIE"),

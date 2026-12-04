@@ -2,7 +2,7 @@
 // [name: taiKangGuanLi]
 // [desc: 泰康账号unionId/openId校验、积分查询、授权支付、青龙或DumbPanel同步、账号清理，并保留签到/步数挑战/答题/任务API。]
 // [author: rujingxianghai]
-// [version: v3.0.2]
+// [version: v3.0.3]
 // [rule: raw ^(泰康|tk)(登录|登陆)$|^登(录|陆)(泰康|tk)$|^(泰康|tk)(查询|管理|授权|检测|教程)$]
 // [cron: 0 5 * * *]
 // [status: true]
@@ -30,7 +30,10 @@ const Config = new plugin.Form({
     .description("Host丨ClientID丨ClientSecret；留空使用Vorto配置/青龙容器")
     .default(""),
   use_daipanel: plugin.Form.boolean().title("使用DumbPanel").default(false),
-  panel_group: plugin.Form.string().title("DumbPanel分组").default("").visibleWhen("use_daipanel", "==", true),
+  panel_group: plugin.Form.string()
+    .title("DumbPanel分组")
+    .default("")
+    .visible((form) => form.use_daipanel === true),
   vip_money: plugin.Form.number().title("每账号每月价格").min(0).default(1),
   coin: plugin.Form.integer().title("每账号每月积分").min(0).default(0),
   notify: plugin.Form.string().title("通知渠道").default(""),

@@ -2,7 +2,7 @@
 // [name: eLeMeCodeDengLu]
 // [desc: 输入饿了么 wx.login CODE 换完整 Cookie；不带 CODE 时自动读取 SmallCat 首个可用账号，可选同步青龙/呆呆 elmck]
 // [author: sillyGirl]
-// [version: v1.1.4]
+// [version: v1.1.5]
 // [rule: ^\s*(饿了么Code|饿了么|[Ee][Ll][Mm])\s*(登录|换[Cc]ookie|取[Cc][Kk])?\s*([^\s]+)?\s*$]
 // [status: true]
 // [admin: false]
@@ -663,7 +663,7 @@ const pluginConfig = new plugin.Form({
     .description("仅手动填写模式生效；多个用逗号、空格或换行分隔；留空读取全部账号，本插件使用第一个可用账号")
     .widget("textarea")
     .default("")
-    .visibleWhen("account_mode", "==", "manual"),
+    .visible((form) => form.account_mode === "manual"),
   umid_token: plugin.Form.string()
     .title("固定 bx-umidtoken")
     .description("通常留空自动获取；网络环境取不到 UMID 时可手动填写")
@@ -683,13 +683,13 @@ const pluginConfig = new plugin.Form({
     .widget("qinglong-panel")
     .min(1)
     .default(1)
-    .visibleWhen("sync_panel", "==", "qinglong"),
+    .visible((form) => form.sync_panel === "qinglong"),
   daidai_id: plugin.Form.integer()
     .title("呆呆面板编号")
     .widget("daidai-panel")
     .min(1)
     .default(1)
-    .visibleWhen("sync_panel", "==", "daidai"),
+    .visible((form) => form.sync_panel === "daidai"),
   ql_env_name: plugin.Form.string().title("环境变量名").default("elmck"),
   ql_remarks: plugin.Form.string().title("变量备注").description("留空时自动使用饿了么账号信息").default(""),
 });

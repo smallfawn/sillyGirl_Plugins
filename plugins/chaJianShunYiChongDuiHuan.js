@@ -2,7 +2,7 @@
 // [name: chaJianShunYiChongDuiHuan]
 // [desc: 顺易充积分、商城库存查询、批量兑换及账号授权维护]
 // [author: huawei]
-// [version: v1.1.1]
+// [version: v1.1.2]
 // [rule: ^顺易充(时间|删除|修正|总结|库存|库存兑换|代理|代理配置|代理查询)$]
 // [status: true]
 // [admin: false]
@@ -28,7 +28,10 @@ const BASE = "https://app.wodeev.com",
   agent = new Bucket("G_SYC_AGENT");
 const form = new plugin.Form({
   is_proxy: plugin.Form.boolean().title("启用代理").default(false),
-  proxy_api: plugin.Form.string().title("代理池API").default("").visibleWhen("is_proxy", "==", true),
+  proxy_api: plugin.Form.string()
+    .title("代理池API")
+    .default("")
+    .visible((form) => form.is_proxy === true),
   timeout_ms: plugin.Form.integer().title("接口超时毫秒").min(3000).max(120000).default(15000),
 });
 let cfg = {};

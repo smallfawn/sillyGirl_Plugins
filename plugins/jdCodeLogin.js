@@ -2,7 +2,7 @@
 // [name: jdCodeLogin]
 // [desc: 通过 SmallCat OAuth 获取京东 PT Cookie，并同步 JD_COOKIE 到青龙或呆呆]
 // [author: smallfawn]
-// [version: v1.1.4]
+// [version: v1.1.5]
 // [rule: ^\s*(京东登录|京东同步|京东CODE登录|[Jj][Dd]登录|[Jj][Dd]同步)\s*$]
 // [status: true]
 // [admin: true]
@@ -50,7 +50,7 @@ const pluginConfig = new plugin.Form({
     .description("仅手动填写模式生效；多个用逗号、空格或换行分隔；留空读取全部账号")
     .widget("textarea")
     .default("")
-    .visibleWhen("account_mode", "==", "manual"),
+    .visible((form) => form.account_mode === "manual"),
   accounts_json: plugin.Form.string()
     .title("手动账号 JSON")
     .description(
@@ -58,7 +58,7 @@ const pluginConfig = new plugin.Form({
     )
     .widget("textarea")
     .default("")
-    .visibleWhen("account_mode", "==", "manual"),
+    .visible((form) => form.account_mode === "manual"),
   sync_panel: plugin.Form.select([
     { label: "同步青龙", value: "qinglong" },
     { label: "同步呆呆", value: "daidai" },
@@ -71,13 +71,13 @@ const pluginConfig = new plugin.Form({
     .description("后台青龙容器页面里的编号，从 1 开始")
     .widget("qinglong-panel")
     .default(1)
-    .visibleWhen("sync_panel", "==", "qinglong"),
+    .visible((form) => form.sync_panel === "qinglong"),
   daidai_id: plugin.Form.integer()
     .title("呆呆面板编号")
     .description("后台呆呆容器页面里的编号，从 1 开始")
     .widget("daidai-panel")
     .default(1)
-    .visibleWhen("sync_panel", "==", "daidai"),
+    .visible((form) => form.sync_panel === "daidai"),
   ql_cookie_env_name: plugin.Form.string().title("环境变量名").default(JD_COOKIE_ENV_NAME),
   request_timeout: plugin.Form.integer().title("请求超时秒数").min(5).max(90).default(30),
 });

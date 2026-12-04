@@ -2,7 +2,7 @@
 // [name: smallcatDengLu]
 // [desc: 通过 smallcat 二维码扫码登录和删除已保存账号]
 // [author: sillyGirl]
-// [version: v1.1.4]
+// [version: v1.1.5]
 // [rule: ^\s*sm(登录|退出)(?:\s+(.+))?\s*$]
 // [status: true]
 // [admin: false]
@@ -41,7 +41,7 @@ const pluginConfig = new plugin.Form({
     .description("仅手动填写模式生效；多个用逗号、空格或换行分隔；留空读取全部账号")
     .widget("textarea")
     .default("")
-    .visibleWhen("account_mode", "==", "manual"),
+    .visible((form) => form.account_mode === "manual"),
   login_type: plugin.Form.integer()
     .title("登录类型")
     .description("传给 smallcat createQr/addUser 的 type，默认 1")

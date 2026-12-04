@@ -106,6 +106,9 @@ for (const filename of files) {
   if (/\benable\s*:\s*plugin\.Form\.boolean\s*\(/.test(content)) {
     errors.push(`${filename}: generic plugin.Form enable is removed; use [status] metadata`);
   }
+  if (/\.visibleWhen\s*\(/.test(content)) {
+    errors.push(`${filename}: visibleWhen() is removed in SillyGirl v1.1.10; use .visible(form => condition)`);
+  }
   const basename = path.basename(filename, ".js");
   for (const key of required) if (!one(meta, key)) errors.push(`${filename}: missing ${key}`);
   if (one(meta, "name") !== basename) errors.push(`${filename}: name must equal ${basename}`);

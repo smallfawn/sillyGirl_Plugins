@@ -45,6 +45,7 @@ Action 会在提交插件后扫描静态 `require` / `import` 并回写 `[depe: 
 
 - 插件配置面向 SillyGirl `v1.1.10`；JavaScript 插件按 Docker 镜像内置的 Node.js 22 运行时维护。
 - 配置字段用 `.visible((form) => form.account_mode === "manual")` 声明显隐条件。升级后请更新受影响的插件和共享模块，再触发一次插件以注册新表单。
+- 插件图标优先在 `[icon]` 中使用单行 `data:image/svg+xml;base64,...`，不依赖浏览器访问外部图标服务。更新图标后同步 `publicFileIndex.json`；内嵌图标的来源见[第三方图标许可](THIRD_PARTY_NOTICES.md)。
 - NodeJS/Python 插件优先使用 SillyGirl 内联函数：`sender`、`Bucket`、`plugin.Form`、`user.Form`、`user`、`container`、`utils`；新增代码不要再封装重复运行时。
 - Sender 消息 API 统一使用 `getMsg()`、`setMsg(content)` 和 `getMsgId()`；仓库审计会拦截已经移除的旧方法。
 - 公共逻辑模块必须是同目录平铺的 `.js` 文件并声明 `[module: true]`；调用方必须在 `[depe]` 中填写完整的 `./模块名.js`，不能使用 `.cjs`、`../`、嵌套目录或跨发布者路径。

@@ -111,6 +111,9 @@ for (const filename of files) {
   }
   const basename = path.basename(filename, ".js");
   for (const key of required) if (!one(meta, key)) errors.push(`${filename}: missing ${key}`);
+  if (/^(?:https?:)?\/\/api\.iconify\.design(?=[/:?#]|$)/i.test(one(meta, "icon"))) {
+    errors.push(`${filename}: Iconify image URLs are unsupported; embed the SVG in [icon]`);
+  }
   if (one(meta, "name") !== basename) errors.push(`${filename}: name must equal ${basename}`);
   if (!/^v\d+\.\d+\.\d+$/.test(one(meta, "version"))) errors.push(`${filename}: version must use v1.2.3 format`);
   for (const key of booleanKeys) {
@@ -176,6 +179,7 @@ for (const entry of indexEntries) {
     errors.push(`${entry.path}: stale index entry`);
     continue;
   }
+  if (entry.icon !== one(plugin.meta, "icon")) errors.push(`${filename}: index icon mismatch`);
   if (Boolean(entry.module) !== plugin.isModule) errors.push(`${filename}: index module flag mismatch`);
   for (const key of ["status", "public", "admin", "on_start", "web", "carry"]) {
     if (Boolean(entry[key]) !== bool(plugin.meta, key)) errors.push(`${filename}: index ${key} flag mismatch`);
